@@ -1,2 +1,2 @@
-LOGIN="login"
-WORDS="api/words"
+LOGIN = "login"
+WORDS = "api/words"

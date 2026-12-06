@@ -6,7 +6,7 @@ class Settings(BaseSettings):
     admin_password: str
     db_connection_string: str
     request_timeout: int = 10
-    base_category: str
+    fake_password: str
 
     model_config = SettingsConfigDict(env_file=".env")
 
