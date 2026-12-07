@@ -1,5 +1,6 @@
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
+
 class Settings(BaseSettings):
     base_url: str
     admin_login: str
@@ -9,5 +10,6 @@ class Settings(BaseSettings):
     fake_password: str
 
     model_config = SettingsConfigDict(env_file=".env")
+
 
 settings = Settings()

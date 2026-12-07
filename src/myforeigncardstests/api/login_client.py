@@ -3,6 +3,7 @@ from myforeigncardstests.api import api_utils
 
 import requests
 
+
 class LoginClient:
     @staticmethod
     def login(login: str,

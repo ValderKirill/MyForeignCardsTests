@@ -4,6 +4,7 @@ from myforeigncardstests.api import api_utils
 
 import requests
 
+
 class WordsClient:
     @staticmethod
     def add_word(

@@ -1,5 +1,6 @@
 from myforeigncardstests.config import settings
 
+
 def check_timeout_and_url(
         endpoint: str,
         timeout: int | None = None,

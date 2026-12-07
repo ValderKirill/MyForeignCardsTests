@@ -3,6 +3,7 @@ from myforeigncardstests.db import db_words_request
 
 import psycopg
 
+
 class DbClient:
     @staticmethod
     def get_connection() -> psycopg.Connection:
