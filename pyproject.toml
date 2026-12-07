@@ -8,7 +8,7 @@ authors = [
 ]
 requires-python = ">=3.14"
 dependencies = [
-    "dbutils>=3.2.0",
+    "allure-pytest>=2.16.2",
     "psycopg[binary]>=3.3.9",
     "pydantic-settings>=2.16.4",
     "pytest>=9.2.0",
@@ -16,13 +16,14 @@ dependencies = [
     "requests>=2.34.2",
 ]
 
-[project.scripts]
-myforeigncardstests = "myforeigncardstests:main"
-
 [build-system]
 requires = ["uv_build>=0.12.3,<0.13.0"]
 build-backend = "uv_build"
 
 [tool.pytest.ini_options]
 addopts = "-v"
-testpath = ["tests"]
+testpaths = ["tests"]
+markers = [
+    "login: Login tests",
+    "word: Word logic tests"
+]

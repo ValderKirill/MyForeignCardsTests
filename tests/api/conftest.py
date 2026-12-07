@@ -1,19 +1,18 @@
+import allure
+
+from myforeigncardstests.api.login_client import LoginClient
 from myforeigncardstests.config import settings
-from myforeigncardstests import endpoints
 
 import pytest
 import requests
 
+
 @pytest.fixture()
-def authorization():
-    url = settings.base_url + endpoints.LOGIN
+def login() -> requests.Response:
+    with allure.step("[PREPARE] Login"):
+        response = LoginClient.login(settings.admin_login, settings.admin_password)
 
-    response = requests.post(
-        url,
-        json={"login": settings.admin_login,
-              "password": settings.admin_password},
-        verify=False,
-        timeout=settings.request_timeout)
+        with allure.step("[ASSERT] Check response code"):
+            assert response.status_code == 200, "Authorization"
 
-    assert response.status_code == 200, "Authorization"
-    return response
+        return response
